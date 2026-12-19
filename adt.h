@@ -18,6 +18,10 @@ struct Pemain {
   double poin;
 };
 
+struct AsalInfo {
+  string nae;
+};
+
 typedef struct elmTim *adrTim;
 typedef struct elmPemain *adrPemain;
 

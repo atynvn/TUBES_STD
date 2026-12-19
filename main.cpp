@@ -1,9 +1,11 @@
-#include <iostream>
-
-using namespace std;
+#include "adt.h"
 
 int main() {
-    cout << "Hello World" << endl;
 
-    return 0;
+    List L;
+    adrTim P;
+    adrPemain Q;
+    Tim X;
+    Pemain Y;
+
 }

@@ -52,3 +52,25 @@ void addPemain(adrTim &p, adrPemain q) {
     loop->next = q;
   }
 }
+
+void displayList(List L) {
+  adrTim loop;
+  adrPemain P;
+  loop = L.first;
+  while (loop != nullptr) {
+    cout << "Nama Tim: " << loop->info.namaTim
+         << " | Asal Kampus: " << loop->info.asalKampus
+         << " | Pelatih: " << loop->info.pelatih << endl;
+    cout << "List Pemain: " << endl;
+    P = loop->firstPemain;
+    while (P != nullptr) {
+      cout << "ID : " << P->info.id << endl;
+      cout << "Nickname: " << P->info.nickname << endl;
+      cout << "Role: " << P->info.role << endl;
+      cout << "Point: " << P->info.poin << endl;
+      cout << endl;
+    }
+    cout << endl;
+    P = P->next;
+  }
+}
