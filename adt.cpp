@@ -5,9 +5,13 @@ void createListTim(List &L) {
   L.last = nullptr;
 }
 
-bool isEmptyTim(List L) { return L.first == nullptr && L.last == nullptr; }
+bool isEmptyTim(List L) { 
+  return L.first == nullptr && L.last == nullptr; 
+}
 
-bool isEmptyPemain(adrTim p) { return p->firstPemain == nullptr; }
+bool isEmptyPemain(adrTim p) {
+   return p->firstPemain == nullptr; 
+}
 
 adrTim createElemenTim(Tim x) {
   adrTim newNode;
