@@ -65,3 +65,16 @@ adrPemain createNewNodePemain(int ID, string nickname, string role, double poin)
 }
 
 // ============================================================================================
+
+void tampilkanMenu() {
+    cout << "========================================================================" << endl;
+    cout << "MENU-MENU PADA APLIKASI" << endl;
+    cout << "========================================================================" << endl;
+    cout << "1. Buat Jadwal Mingguan" << endl;
+    cout << "2. Mulai Pertandingan" << endl;
+    cout << "3. Lihat Peringkat" << endl;
+    cout << "4. Lihat MVP (Most Valuable Player)" << endl;
+    cout << "5. Lihat Poin Tertinggi Pemain Tiap Tim" << endl;
+    cout << "6. Liat Anggota Pemain Tiap Tim" << endl;
+    cout << "========================================================================" << endl;
+}

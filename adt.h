@@ -39,8 +39,6 @@ struct ListTim {
     adrTim last;
 };
 
-// Basic function/procedure List
-
 // Function And Procedure Parent (TIM)
 void createListTim(ListTim &LP);
 bool isEmptyListTim(ListTim LP);
@@ -50,5 +48,8 @@ adrTim findTim(ListTim LP, string dicari);
 
 // Function And Procedure Child (PEMAIN)
 adrPemain createNewNodePemain(int ID, string nickname, string role, double poin);
+
+// Function And Procedure MAIN
+void tampilkanMenu();
 
 #endif
