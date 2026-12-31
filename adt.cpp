@@ -1,80 +1,67 @@
 #include "adt.h"
+#include <iostream>
 
-void createListTim(List &L) {
-  L.first = nullptr;
-  L.last = nullptr;
+using namespace std;
+
+// ============================================================================================
+// FUNCTION AND PROCEDURE LIST PARENT
+
+void createListTim(ListTim &LP) {
+    LP.first = nullptr;
+    LP.last = nullptr;
 }
 
-bool isEmptyTim(List L) { 
-  return L.first == nullptr && L.last == nullptr; 
+bool isEmptyListTim(ListTim LP) {
+    return LP.first == nullptr && LP.last == nullptr;
 }
 
-bool isEmptyPemain(adrTim p) {
-   return p->firstPemain == nullptr; 
+adrTim createNewNodeTim(string namaTim, string asalKampus, string pelatih) {
+    adrTim newNode;
+    newNode->info.namaTim = namaTim;
+    newNode->info.asalKampus = asalKampus;
+    newNode->info.pelatih = pelatih;
+    newNode->next = nullptr;
+    newNode->prev = nullptr;
+    newNode->firstPemain = nullptr;
+    return newNode;
 }
 
-adrTim createElemenTim(Tim x) {
-  adrTim newNode;
-  newNode = new elmTim;
-  newNode->info = x;
-  newNode->next = nullptr;
-  newNode->prev = nullptr;
-  newNode->firstPemain = nullptr;
-  return newNode;
-}
-
-adrPemain createElemenPemain(Pemain x) {
-  adrPemain newNode;
-  newNode = new elmPemain;
-  newNode->info = x;
-  newNode->next = nullptr;
-  newNode->prev = nullptr;
-  return newNode;
-}
-
-void addTim(List &L, adrTim p) {
-  if (isEmptyTim(L)) {
-    L.first = p;
-    L.last = p;
-  } else {
-    p->prev = L.last;
-    L.last->next = p;
-    L.last = p;
-  }
-}
-
-void addPemain(adrTim &p, adrPemain q) {
-  if (isEmptyPemain(p)) {
-    p->firstPemain = q;
-  } else {
-    adrPemain loop;
-    loop = p->firstPemain;
-    while (loop->next != nullptr) {
-      loop = loop->next;
+void insertNodeToListTim(ListTim &LP, adrTim newNode) {
+    if (isEmptyListTim(LP)) {
+        LP.first = newNode;
+        LP.last = newNode;
+    } else {
+        newNode->prev = LP.last;
+        LP.last->next = newNode;
+        LP.last = newNode;
     }
-    q->prev = loop;
-    loop->next = q;
-  }
 }
 
-void displayList(List L) {
-  adrTim loop;
-  adrPemain P;
-  loop = L.first;
-  while (loop != nullptr) {
-    cout << "Nama Tim: " << loop->info.namaTim
-         << " | Asal Kampus: " << loop->info.asalKampus
-         << " | Pelatih: " << loop->info.pelatih << endl;
-    cout << "List Pemain: " << endl;
-    P = loop->firstPemain;
-    while (P != nullptr) {
-      cout << "ID : " << P->info.id << endl;
-      cout << "Nickname: " << P->info.nickname << endl;
-      cout << "Role: " << P->info.role << endl;
-      cout << "Point: " << P->info.poin << endl;
-      cout << endl;
+adrTim findTim(ListTim LP, string dicari) {
+    adrTim mencari;
+    mencari = LP.first;
+    while (mencari != nullptr) {
+        if (mencari->info.namaTim == dicari) {
+            return mencari;
+        }
+        mencari = mencari->next;
     }
-    cout << endl;
-    P = P->next;
-  }
+    return nullptr;
 }
+// ============================================================================================
+
+// ============================================================================================
+// FUNCTION AND PROCEDURE LIST TIM
+
+adrPemain createNewNodePemain(int ID, string nickname, string role, double poin) {
+    adrPemain newNode;
+    newNode->info.ID = ID;
+    newNode->info.nickname = nickname;
+    newNode->info.role = role;
+    newNode->info.poin = poin;
+    newNode->next = nullptr;
+    newNode->prev = nullptr;
+    return newNode;
+}
+
+// ============================================================================================

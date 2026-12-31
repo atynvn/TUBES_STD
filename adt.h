@@ -1,55 +1,54 @@
-#ifndef esport
-#define esport
+#ifndef E_Sport
+#define E_Sport
 
-#include <iostream>
+#include <string>
 
 using namespace std;
 
 struct Tim {
-  string namaTim;
-  string asalKampus;
-  string pelatih;
+    string namaTim;
+    string asalKampus;
+    string pelatih;
 };
 
 struct Pemain {
-  string id;
-  string nickname;
-  string role;
-  double poin;
+    int ID;
+    string nickname;
+    string role;
+    double poin;
 };
 
-struct AsalInfo {
-  string nae;
+typedef struct ElmTim *adrTim;
+typedef struct ElmPemain *adrPemain;
+
+struct ElmTim {
+    Tim info;
+    adrTim next;
+    adrTim prev;
+    adrPemain firstPemain; //--> LIST CHILD
 };
 
-typedef struct elmTim *adrTim;
-typedef struct elmPemain *adrPemain;
-
-struct elmTim {
-  Tim info;
-  adrTim next;
-  adrTim prev;
-  adrPemain firstPemain;
+struct ElmPemain {
+    Pemain info;
+    adrPemain next;
+    adrPemain prev;
 };
 
-struct elmPemain {
-  Pemain info;
-  adrPemain next;
-  adrPemain prev;
+struct ListTim {
+    adrTim first;
+    adrTim last;
 };
 
-struct List {
-  adrTim first;
-  adrTim last;
-};
+// Basic function/procedure List
 
-void createListTim(List &L);
-bool isEmptyTim(List L);
-bool isEmptyPemain(adrTim p);
-adrTim createElemenTim(Tim x);
-adrPemain createElemenPemain(Pemain x);
-void addTim(List &L, adrTim p);
-void addPemain(adrTim &p, adrPemain q);
-void displayList(List L);
+// Function And Procedure Parent (TIM)
+void createListTim(ListTim &LP);
+bool isEmptyListTim(ListTim LP);
+adrTim createNewNodeTim(string namaTim, string asalKampus, string pelatih); // -> List Pemain terbuat juag disini
+void insertNodeToListTim(ListTim &LP, adrTim newNode); // --> untuk insert kita pakai insert last
+adrTim findTim(ListTim LP, string dicari);
+
+// Function And Procedure Child (PEMAIN)
+adrPemain createNewNodePemain(int ID, string nickname, string role, double poin);
 
 #endif
