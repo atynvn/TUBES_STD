@@ -39,17 +39,50 @@ struct ListTim {
     adrTim last;
 };
 
-// Function And Procedure Parent (TIM)
-void createListTim(ListTim &LP);
-bool isEmptyListTim(ListTim LP);
-adrTim createNewNodeTim(string namaTim, string asalKampus, string pelatih); // -> List Pemain terbuat juag disini
-void insertNodeToListTim(ListTim &LP, adrTim newNode); // --> untuk insert kita pakai insert last
-adrTim findTim(ListTim LP, string dicari);
+// Struktur data untuk menyimpan jadwal pertandingan
 
-// Function And Procedure Child (PEMAIN)
-adrPemain createNewNodePemain(int ID, string nickname, string role, double poin);
+typedef struct ElmJadwal *adrJadwal;
+
+struct Jadwal {
+    int idPertandingan;
+    string tim1;
+    string tim2;
+    bool sudahMain;
+    string pemenang;
+};
+
+struct ElmJadwal {
+    Jadwal info;
+    adrJadwal next;
+    adrJadwal prev;
+};
+
+struct ListJadwal {
+    adrJadwal first;
+    adrJadwal last;
+};
+
+// Function And Procedure List Tim
+void createListTim(ListTim &LT);
+bool isEmptyListTim(ListTim LT);
+adrTim createNewNodeTim(Tim dataTim); // -> List Pemain terbuat juga disini
+void insertNodeToListTim(ListTim &LT, adrTim newNode); // --> untuk insert kita pakai insert last
+adrTim findTim(ListTim LT, string dicari);
+
+// Function And Procedure List Pemain
+adrPemain createNewNodePemain(Pemain dataPemain);
+void insertNodeToListPemain(adrTim &LP, adrTim tim, adrPemain nodePemain);
+
+// Function And Procedure List Jadwal
+void createListJadwal(ListJadwal &LJ);
+bool isEmptyListJadwal(ListJadwal LJ);
+adrJadwal createNewNodeJadwal(Jadwal dataJadwal);
+void insertNodeToListJadwal(ListJadwal &LJ, adrJadwal newNode);
+void buatJadwal(ListTim LT, ListJadwal &LJ);
 
 // Function And Procedure MAIN
 void tampilkanMenu();
+void masukkanData(ListTim &LT);
+void lihatJadwal(ListJadwal LJ);
 
 #endif
