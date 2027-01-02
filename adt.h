@@ -47,6 +47,8 @@ struct Jadwal {
     int idPertandingan;
     string tim1;
     string tim2;
+    int skorTim1;
+    int skorTim2;
     bool sudahMain;
     string pemenang;
 };
@@ -84,5 +86,6 @@ void buatJadwal(ListTim LT, ListJadwal &LJ);
 void tampilkanMenu();
 void masukkanData(ListTim &LT);
 void lihatJadwal(ListJadwal LJ);
+void mulaiPertandingan(ListJadwal &LJ);
 
 #endif

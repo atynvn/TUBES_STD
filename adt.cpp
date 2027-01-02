@@ -143,6 +143,8 @@ void buatJadwal(ListTim LT, ListJadwal &LJ) {
         dataJadwal.tim1 = namaTimAcak[i];
         dataJadwal.tim2 = namaTimAcak[i + 1];
         dataJadwal.sudahMain = false;
+        dataJadwal.skorTim1 = 0;
+        dataJadwal.skorTim2 = 0;
         dataJadwal.pemenang = "-";
 
         adrJadwal newNode;
@@ -222,4 +224,82 @@ void masukkanData(ListTim &LT) {
     dataTim.pelatih = "Ruddy Gunawan";
     newNode = createNewNodeTim(dataTim);
     insertNodeToListTim(LT, newNode);
+
+    dataTim.namaTim = "Fantastic 5";
+    dataTim.asalKampus = "Universitas Gadjah Mada";
+    dataTim.pelatih = "Fahri Ramadhan";
+    newNode = createNewNodeTim(dataTim);
+    insertNodeToListTim(LT, newNode);
+
+    dataTim.namaTim = "Justice Society";
+    dataTim.asalKampus = "Universitas Indonesia";
+    dataTim.pelatih = "Ricardo Ferdinan";
+    newNode = createNewNodeTim(dataTim);
+    insertNodeToListTim(LT, newNode);
+}
+
+void mulaiPertandingan(ListJadwal &LJ) {
+    if (isEmptyListJadwal(LJ)) {
+        cout << "Jadwal pertandingan tidak tersedia, Silahkan buat jadwal terlebih dahulu" << endl;
+        return;
+    }
+
+    adrJadwal curr;
+    bool adaPertandinganBaru;
+    curr = LJ.first;
+    adaPertandinganBaru = false;
+
+    cout << "========================================================================" << endl;
+    cout << "MULAI PERTANDINGAN (BO3)" << endl;
+    cout << "========================================================================" << endl;
+
+    while (curr != nullptr) {
+        if (!curr->info.sudahMain) {
+            adaPertandinganBaru = true;
+            int pilihanSkor;
+
+            cout << "\nMatch #" << curr->info.idPertandingan << ": ";
+            cout << curr->info.tim1 << " VS " << curr->info.tim2 << endl;
+            cout << "Pilihan hasil akhir pertandingan:" << endl;
+            cout << "1. 2 - 0 -> Pemenang: " << curr->info.tim1 << endl;
+            cout << "2. 2 - 1 -> Pemenang: " << curr->info.tim1 << endl;
+            cout << "3. 0 - 2 -> Pemenang: " << curr->info.tim2 << endl;
+            cout << "4. 1 - 2 -> Pemenang: " << curr->info.tim2 << endl;
+            cout << "\nMasukkan pilihan (1-4): ";
+            cin >> pilihanSkor;
+
+            if (pilihanSkor == 1) {
+                curr->info.skorTim1 = 2;
+                curr->info.skorTim2 = 0;
+                curr->info.pemenang = curr->info.tim1;
+            } else if (pilihanSkor == 2) {
+                curr->info.skorTim1 = 2;
+                curr->info.skorTim2 = 1;
+                curr->info.pemenang = curr->info.tim1;
+            } else if (pilihanSkor == 3) {
+                curr->info.skorTim1 = 0;
+                curr->info.skorTim2 = 2;
+                curr->info.pemenang = curr->info.tim2;
+            } else if (pilihanSkor == 4) {
+                curr->info.skorTim1 = 1;
+                curr->info.skorTim2 = 2;
+                curr->info.pemenang = curr->info.tim2;
+            } else {
+                cout << "Pilihan tidak valid" << endl;
+                continue;
+            }
+
+            curr->info.sudahMain = true;
+            cout << "Hasil tercatat: " << curr->info.tim1 << " (" << curr->info.skorTim1
+                    << ") - (" << curr->info.skorTim2 << ") " << curr->info.tim2
+                    << " | Pemenang: " << curr->info.pemenang << endl;
+        }
+
+        curr = curr->next;
+    }
+
+    if (!adaPertandinganBaru) {
+        cout << "Semua pertandingan pada jadwal ini telah selesai dimainkan" << endl;
+    }
+    cout << "========================================================================" << endl;
 }
